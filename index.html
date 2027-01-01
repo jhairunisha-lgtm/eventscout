@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventScout - Discover Events</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+    body {
+    background: #F2F7FA;
+    color: #172B45;
+}
+
+header {
+    background: #101D35;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 27px;
+}
+
+nav a
+.hero {
+            text-align: center;
+            padding: 75px 20px;
+            background: linear-gradient(135deg, #101D35, #24536B);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 28px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            padding: 14px;
+            width: 300px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .search-box button {
+    padding: 14px 25px;
+    background: #39C9B9;
+    color: #10283A;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background: #20A99B;
+    color: white;
+    transform: scale(1.05);
+}
+
+        .events {
+            padding: 50px 8%;
+        }
+
+        .events h2 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        .categories {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+       .categories button {
+    padding: 10px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 20px;
+    background: #39C9B9;
+    color: #10283A;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.categories button:hover {
+    background: #20A99B;
+    color: white;
+    transform: translateY(-3px);
+}
+        .event-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+         .event-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #DCE8EF;
+    box-shadow: 0 6px 20px #102D4615;
+    transition: 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #102D4630;
+    border-color: #39C9B9;
+}
+
+        .event-card .emoji {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+         .event-card h3 {
+    margin-bottom: 12px;
+    color: #101D35;
+    font-size: 21px;
+    margin-top: 18px;
+}
+
+        .event-card p {
+            margin: 9px 0;
+            color: #666;
+        }
+
+        .event-card button {
+    margin-top: 15px;
+    padding: 12px 22px;
+    border: none;
+    background: #39C9B9;
+    color: #10283A;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.event-card button:hover {
+    background: #20A99B;
+    color: white;
+    transform: scale(1.05);
+}
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer {
+            background: #101D35;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+
+/* ===== EVENTSCOUT PREMIUM DESIGN ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f5ff;
+    color: #25204a;
+}
+
+header {
+    background: #101D35;
+    padding: 22px 7%;
+    box-shadow: 0 5px 20px rgba(30, 20, 80, 0.2);
+}
+header h2 {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+header nav {
+    display: flex;
+    gap: 30px;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+header nav a:hover {
+    background: #a78bfa;
+    color: #25104d;
+}
+header h2 {
+    color: white;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 12px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+.hero {
+   background: linear-gradient(135deg, #101D35, #24536B);
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+button {
+    background: linear-gradient(135deg, #5140bd, #8065e8);
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(70, 50, 160, 0.3);
+}
+
+.event-card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(50, 35, 100, 0.09);
+    transition: 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(50, 35, 100, 0.16);
+}
+
+h2, h3 {
+    color: #34247e;
+}
+
+input {
+    padding: 14px;
+    border: 1px solid #d8d0f5;
+    border-radius: 10px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #7055d9;
+    box-shadow: 0 0 8px rgba(112, 85, 217, 0.2);
+}
+
+footer {
+   background: #101D35;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+
+/* EVENT CARD PREMIUM EFFECTS */
+
+.events {
+    padding: 65px 8%;
+}
+
+.events h2 {
+    font-size: 34px;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.event-container {
+    gap: 30px;
+}
+
+.event-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #eee9ff;
+    min-height: 250px;
+}
+
+.event-card .emoji {
+    background: #eeeaff;
+    width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.event-card h3 {
+    font-size: 21px;
+    margin-top: 18px;
+}
+
+.event-card p {
+    line-height: 1.6;
+}
+
+.event-card button {
+    width: 100%;
+    margin-top: 18px;
+}
+footer#contact {
+    background-color: #101D35 !important;
+    color: #FFFFFF;
+}
+header nav a {
+    color: #FFFFFF !important;
+}
+
+header nav a:hover {
+    color: #39C9B9 !important;
+}
+.registration-box {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 18px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    border: 2px solid #39C9B9;
+}
+
+.registration-box h2 {
+    color: #101D35;
+}
+
+.registration-box input {
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    border: 1px solid #39C9B9;
+    border-radius: 8px;
+}
+
+.registration-box button {
+    background: #39C9B9;
+    color: #101D35;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+#registerForm {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+#successMessage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+</style>
+</head>
+<body>
+
+<div id="registerForm" style="display:none;">
+    <div class="registration-box">
+        <h2>Event Registration</h2>
+
+        <input type="text" id="studentName"
+               placeholder="Enter your name">
+
+        <input type="email" id="studentEmail"
+               placeholder="Enter your email">
+
+        <button style="background:#39C9B9; color:#101D35;" onclick="submitRegistration()">Submit</button>
+        <button style="background:#39C9B9; color:#101D35;" onclick="closeRegistration()">Cancel</button>
+    </div>
+</div>
+<body>
+
+<header>
+    <h2>EventScout</h2>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Discover Amazing Events!</h1>
+    <p>Explore Workshops, Hackathons and Technology Events.</p>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+               placeholder="Search your favourite event...">
+        <button onclick="searchEvents()">Search</button>
+    </div>
+</section>
+
+<section class="events" id="events">
+
+    <h2 style="color: #101D35;">Explore Events</h2>
+
+    <div class="categories">
+        <button onclick="filterEvents('all')">All Events</button>
+        <button onclick="filterEvents('workshop')">Workshops</button>
+        <button onclick="filterEvents('hackathon')">Hackathons</button>
+        <button onclick="filterEvents('tech')">Tech Events</button>
+    </div>
+
+    <div class="event-container">
+
+        <div class="event-card" data-category="workshop">
+            <div class="emoji">💻</div>
+            <h3>Python Workshop</h3>
+            <p>Learn Python Programming Basics.</p>
+            <p>📅 April 03, 2027</p>
+            <p>📍 Online</p>
+            <button onclick="registerEvent('Python Workshop')">
+                Register Now
+            </button>
+        </div>
+
+        <div class="event-card" data-category="hackathon">
+            <div class="emoji">🚀</div>
+            <h3>Code Hackathon</h3>
+            <p>Showcase your coding creativity.</p>
+            <p>📅 July 12, 2027</p>
+            <p>📍 Chennai</p>
+            <button onclick="registerEvent('Code Hackathon')">
+                Register Now
+            </button>
+        </div>
+
+        <div class="event-card" data-category="tech">
+            <div class="emoji">🤖</div>
+            <h3>AI Technology Summit</h3>
+            <p>Explore Artificial Intelligence.</p>
+            <p>📅 December 11, 2027</p>
+            <p>📍 Pattukottai</p>
+            <button onclick="registerEvent('AI Technology Summit')">
+                Register Now
+            </button>
+        </div>
+
+        <div class="event-card" data-category="workshop">
+            <div class="emoji">🎨</div>
+            <h3>Web Design Workshop</h3>
+            <p>Discover HTML and CSS.</p>
+            <p>📅 December 21, 2027</p>
+            <p>📍 Trichy</p>
+            <button onclick="registerEvent('Web Design Workshop')">
+                Register Now
+            </button>
+        </div><style></style>
+
+    </div>
+
+    <p class="no-results" id="noResults">No events found!</p>
+
+</section>
+
+<footer id="contact">
+    <p>© 2027 EventScout | Discover. Learn. Connect.</p>
+</footer>
+<div id="registerForm" style="display:none;">
+    <div class="registration-box">
+        <h2>Event Registration</h2>
+
+        <input type="text" id="studentName"
+               placeholder="Enter your name">
+
+        <input type="email" id="studentEmail"
+               placeholder="Enter your email">
+
+        <button style="background:#39C9B9; color:#101D35;" onclick="submitRegistration()">Submit</button>
+        <button style="background:#39C9B9; color:#101D35;" onclick="closeRegistration()">Cancel</button>
+    </div>
+</div>
+<script>
+    function filterEvents(category) {
+        const cards = document.querySelectorAll(".event-card");
+
+        cards.forEach(card => {
+            card.style.display =
+                category === "all" ||
+                card.dataset.category === category
+                ? "block" : "none";
+        });
+
+        checkResults();
+    }
+
+    function searchEvents() {
+        const search = document.getElementById("searchInput")
+            .value.toLowerCase();
+
+        const cards = document.querySelectorAll(".event-card");
+
+        cards.forEach(card => {
+            card.style.display =
+                card.innerText.toLowerCase().includes(search)
+                ? "block" : "none";
+        });
+
+        checkResults();
+    }
+
+     function checkResults() {
+    const visible = [...document.querySelectorAll(".event-card")]
+        .some(card => card.style.display !== "none");
+
+    document.getElementById("noResults").style.display =
+        visible ? "none" : "block";
+}
+    let selectedEvent = "";
+
+function registerEvent(eventName) {
+    selectedEvent = eventName;
+    document.getElementById("registerForm").style.display = "flex";
+}
+
+function closeRegistration() {
+    document.getElementById("registerForm").style.display = "none";
+    document.getElementById("studentName").value = "";
+    document.getElementById("studentEmail").value = "";
+}
+
+async function submitRegistration() {
+    let name = document.getElementById("studentName").value;
+    let email = document.getElementById("studentEmail").value;
+
+    if (name === "" || email === "") {
+        alert("Please fill all details!");
+        return;
+    }
+
+    try {
+        let response = await fetch("/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                event: selectedEvent
+            })
+        });
+
+        let result = await response.json();
+
+        if (response.ok) {
+            document.getElementById("registeredEvent").innerText = selectedEvent;
+            document.getElementById("registerForm").style.display = "none";
+            document.getElementById("successMessage").style.display = "flex";
+        } else {
+            alert("Registration failed!");
+        }
+
+    } catch (error) {
+        alert("Server connection failed! Please try again.");
+        console.log(error);
+    }
+}
+function closeSuccess() {
+    document.getElementById("successMessage").style.display = "none";
+    document.getElementById("studentName").value = "";
+    document.getElementById("studentEmail").value = "";
+}
+</script>
+<script>
+    </script>
+
+<script>
+let selectedEvent = "";
+
+function searchEvents() {
+    let input = document.querySelector(".search-box input").value.toLowerCase();
+
+    let events = document.querySelectorAll(".event-card");
+
+    events.forEach(function(event) {
+        let text = event.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            event.style.display = "";
+        } else {
+            event.style.display = "none";
+        }
+    });
+}
+
+function registerEvent(eventName) {
+    selectedEvent = eventName;
+
+    document.getElementById("registerForm").style.display = "flex";
+    document.getElementById("registerForm").style.zIndex = "9999";
+}
+
+</script>
+<div id="successMessage" style="display:none;">
+    <div class="registration-box">
+        <h2>Registration Successful!</h2>
+        <p>Your event registration is confirmed.</p>
+        <p id="registeredEvent"></p>
+        <button onclick="closeSuccess()">OK</button>
+    </div>
+</div>
+</body>
+</html>
