@@ -1,1 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EventScout Admin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101D35;
+            color: white;
+            padding: 30px;
+        }
 
+        h1 {
+            text-align: center;
+            color: #39C9B9;
+        }
+
+        .registration {
+            background: white;
+            color: #101D35;
+            padding: 20px;
+            margin: 15px auto;
+            border-radius: 12px;
+            max-width: 500px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>EventScout Admin Dashboard</h1>
+
+    {% for registration in registrations %}
+
+    <div class="registration">
+        <h3>Registration #{{ registration.id }}</h3>
+        <p><b>Name:</b> {{ registration.name }}</p>
+        <p><b>Email:</b> {{ registration.email }}</p>
+        <p><b>Event:</b> {{ registration.event }}</p>
+    </div>
+
+    {% else %}
+
+    <p style="text-align:center;">No registrations yet!</p>
+
+    {% endfor %}
+
+</body>
+</html>
