@@ -626,19 +626,22 @@ header nav a:hover {
     }
 
     function searchEvents() {
-        const search = document.getElementById("searchInput")
-            .value.toLowerCase();
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
 
-        const cards = document.querySelectorAll(".event-card");
+    const cards = document.querySelectorAll(".event-card");
 
-        cards.forEach(card => {
-            card.style.display =
-                card.innerText.toLowerCase().includes(search)
-                ? "block" : "none";
-        });
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
 
-        checkResults();
-    }
+        card.style.display =
+            text.includes(search) ||
+            text.includes(search.replace(/s$/, ""))
+            ? "block" : "none";
+    });
+
+    checkResults();
+}
 
      function checkResults() {
     const visible = [...document.querySelectorAll(".event-card")]
